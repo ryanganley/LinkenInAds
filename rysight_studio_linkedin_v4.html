@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RySight Studio | LinkedIn Ads</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}:root{font:13px system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#eaf1fc;background:#0c1120}
+body{margin:0}header{background:#141d32;padding:13px 22px;border-bottom:1px solid #364461;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:850;letter-spacing:-.5px}.brand b{color:#998bff}.brand small{font-size:11px;font-weight:600;letter-spacing:2px;color:#a9b9d3;margin-left:10px}
+.hb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.hb label{display:flex;align-items:center;gap:5px;font-size:11.5px;color:#aab8d3}
+.layout{display:grid;grid-template-columns:330px minmax(0,1fr);height:calc(100vh - 52px)}
+aside{background:#151d30;border-right:1px solid #34425f;padding:6px 14px 20px;overflow:auto}
+main{padding:14px 20px;min-width:0;overflow:auto}
+h2{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 9px;color:#aeb9ff}
+section{border-bottom:1px solid #2f3c58;padding:13px 0}
+label,.lbl{display:block;color:#c3d0e5;font-size:11.5px}
+button,select,textarea,input[type=text]{font:inherit;color:#edf2ff;background:#24324d;border:1px solid #435371;border-radius:7px;padding:6px 8px}
+button{cursor:pointer}button:hover{filter:brightness(1.18)}button:disabled{opacity:.5;cursor:default}
+button.primary{background:#7462ed;border-color:#7462ed}
+textarea,select,input[type=text]{width:100%}textarea{min-height:46px;resize:vertical;line-height:1.35}
+input[type=range]{accent-color:#9384ff;min-width:0}
+input[type=color]{width:100%;height:24px;border:1px solid #435371;border-radius:5px;background:transparent;padding:0}
+.f{margin-bottom:10px}.f.hl textarea,.f.hl input[type=text]{border-color:#9c8fff;box-shadow:0 0 0 2px #7462ed55}
+.fl{display:flex;align-items:center;gap:8px;margin-bottom:3px}.fl span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl input[type=range]{width:86px}.fl output{width:32px;text-align:right;font-size:10.5px;color:#aab8d3}
+.dot{color:#ffb86b;font-size:10px}
+.rs{font-size:11px;padding:1px 6px;line-height:1.4;background:#2d3a57;border-color:#5a6c92}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.row4 label{font-size:10px;text-align:center}
+.chk{display:flex;align-items:center;gap:7px;margin-top:8px}
+.asset{border:1px solid #2f3c58;border-radius:9px;padding:8px;margin-bottom:9px;background:#111a2c}.asset.ov{border-color:#ffb86b88}
+.asset .name{font-weight:650;font-size:11.5px;margin-bottom:6px}
+.arow{display:flex;align-items:center;gap:8px}.aleft{flex:1;display:flex;align-items:center;gap:8px;min-width:0}
+.up{display:inline-block;background:#24324d;border:1px solid #435371;border-radius:7px;padding:5px 10px;cursor:pointer;font-size:11.5px}
+.up input{display:none}
+.thumb{width:48px;height:36px;object-fit:contain;background:#0a1020;border:1px dashed #596782;border-radius:5px;display:none}
+.thumb.on{display:block}.none{font-size:10.5px;color:#8294b3}
+.pos{display:grid;grid-template-columns:repeat(3,18px);gap:2px}
+.pos button{width:18px;height:18px;padding:0;font-size:10px;line-height:1;border-radius:4px}.pos button.on{background:#7462ed;border-color:#a094ff}
+.inl{display:flex;align-items:center;gap:7px;margin-top:7px}.inl label{width:34px}.inl input[type=range]{flex:1}.inl output{width:36px;text-align:right;font-size:10.5px;color:#aab8d3}
+.rm{font-size:11px;padding:4px 8px;background:#402a3b;border-color:#654458}
+.th{display:flex;justify-content:space-between;align-items:center;gap:10px}.th button{font-size:11px;padding:4px 10px}
+.tpls{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px}
+.tp{flex:0 0 auto;padding:6px;border-radius:10px;background:#182238;border:1px solid #34425f;text-align:center;width:128px;cursor:pointer}
+.tp.on{outline:2px solid #8d7cff;background:#1f2c49}.tp.hide{display:none}
+.tp canvas{display:block;margin:0 auto 5px;border-radius:3px;max-width:100%}.tp span{font-size:10.5px;color:#c3d0e5;display:block;line-height:1.2}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.seg{display:flex;gap:0}.seg button{border-radius:0;padding:7px 11px}.seg button:first-child{border-radius:7px 0 0 7px}.seg button:last-child{border-radius:0 7px 7px 0}.seg button.on{background:#7462ed;border-color:#7462ed}
+.seg button.par{border-color:#6b5bd6;margin-right:10px;border-radius:7px}
+.seg .bd{font-style:normal;font-size:10px;background:#ffb86b;color:#1a1205;border-radius:8px;padding:0 6px;margin-left:6px;font-weight:700}
+.acts{display:flex;gap:7px;flex-wrap:wrap}
+.scopenote{background:#1a2540;border:1px solid #34425f;border-radius:8px;padding:8px 11px;margin:0 0 10px;font-size:12px;color:#cbd6ee;line-height:1.45}
+.stage{background:#0a0f1c;border:1px solid #2c3956;border-radius:12px;padding:16px;display:flex;justify-content:center;align-items:center;min-height:300px}
+#cv{max-width:100%;max-height:calc(100vh - 340px);width:auto;height:auto;box-shadow:0 8px 30px #0008;touch-action:none;cursor:default;background:#fff}
+.ovw{margin-top:14px}.ovr{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.ovc{cursor:pointer;text-align:center;padding:7px;border-radius:9px;background:#141d32;border:1px solid #2f3c58}.ovc.on{outline:2px solid #8d7cff}
+.ovc canvas{display:block;margin:0 auto 5px;border-radius:3px;box-shadow:0 3px 10px #0008}.ovc span{font-size:10.5px;color:#b9c5dc}
+.hint{color:#9fb0cd;font-size:11.5px;line-height:1.5;margin:10px 2px}
+.meta{font-size:11.5px;color:#aab8d3;margin-bottom:6px}
+.modal{position:fixed;inset:0;background:#000b;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px}
+.mbox{background:#111a2c;border:1px solid #3a4968;border-radius:14px;width:min(1320px,100%);max-height:100%;display:flex;flex-direction:column;box-shadow:0 20px 60px #000a}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #2f3c58}.mhead h3{margin:0;font-size:15px}.mhead h3 span{color:#aeb9ff}
+.mact{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.mact label{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#c3d0e5}.mact select{width:auto}
+.mgrid{overflow:auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;align-items:start}
+.pt{background:#182238;border:1px solid #34425f;border-radius:11px;padding:10px;text-align:center}.pt.on{outline:2px solid #8d7cff}
+.pt canvas{display:block;margin:0 auto 8px;border-radius:3px;box-shadow:0 4px 14px #0007}.pt .nm{font-weight:650;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;text-align:left}
+.pt .nm em{font-style:normal;font-size:10px;background:#7462ed;border-radius:9px;padding:1px 7px}
+.sw{display:flex;gap:3px;margin-bottom:8px}.sw i{flex:1;height:14px;border-radius:4px;border:1px solid #fff3}
+.pt .pa{display:flex;gap:6px}.pt .pa button{flex:1;font-size:11.5px;padding:5px 4px}
+@media(max-width:820px){.layout{display:block;height:auto}aside{overflow:visible}#cv{max-height:none}}
+</style></head><body>
+<header><div class="brand">Ry<b>Sight</b> Studio<small>LINKEDIN ADS</small></div>
+ <div class="hb"><label title="Embed uploaded images in the backup file (larger file)"><input type="checkbox" id="jsonImgs" checked> Include images</label><button id="jsonSave" title="Download a JSON backup of this design">Backup JSON</button><button id="jsonLoad" title="Restore a design from a JSON backup">Restore JSON</button><input type="file" id="jsonFile" accept=".json,application/json" hidden></div></header>
+<div class="layout">
+<aside>
+ <section><h2>Brand &amp; theme</h2>
+  <div class="f" id="tabF"><div class="fl"><span>Brand name (top tab)</span><input type="range" id="tabsz" min="50" max="200" value="100"><output id="tabszo">100%</output></div><input type="text" id="brand" value="YOUR BRAND"></div>
+  <div id="brandAsset"></div>
+  <label class="chk"><input type="checkbox" id="showBrand" checked> Show brand tab</label>
+  <div style="margin-top:9px"><label>Palette</label><select id="palette"></select></div>
+  <div class="row4"><div><label>Dark</label><input type="color" id="c_dark"></div><div><label>Light</label><input type="color" id="c_paper"></div><div><label>Accent</label><input type="color" id="c_accent"></div><div><label>Secondary</label><input type="color" id="c_ink2"></div></div>
+  <div style="margin-top:9px"><label>Headline font</label><select id="fontHead"><option value="serif">Serif · Georgia</option><option value="pal">Serif · Palatino</option><option value="didot">Serif · Didot style</option><option value="sans">Sans · Helvetica</option></select></div>
+ </section>
+ <section><h2>Text · <span id="tplName"></span></h2><div id="fields"></div></section>
+ <section><h2>Images</h2><div id="assets"></div></section>
+</aside>
+<main>
+ <div class="meta th"><span>Templates · previews use your current text, colors and images</span><button id="tplHide" type="button">Hide other templates</button></div>
+ <div class="tpls" id="tpls"></div>
+ <div class="bar">
+  <div class="hb"><div class="seg" id="fmts"></div><label id="pvWrap" hidden>Preview as <select id="pvFmt" style="width:auto"></select></label></div>
+  <div class="acts">
+   <button id="pal" class="primary" title="See this design in every palette and download them">All palettes</button>
+   <button id="reset">Reset</button>
+   <button id="xpng">PNG</button><button id="xpngz">PNG ZIP · all sizes</button><button id="xsvg">SVG · no images</button><button id="xsvgz">SVG ZIP · all sizes</button>
+  </div>
+ </div>
+ <div class="scopenote" id="scopeNote"></div>
+ <div class="stage"><canvas id="cv"></canvas></div>
+ <div class="ovw"><div class="meta">All sizes · live result of Parent + each size’s customizations. Click one to edit it.</div><div class="ovr" id="ovr"></div></div>
+ <p class="hint"><b>Tips:</b> click any element on the ad to select it, then drag to reposition. Double-click an image area (or its “Double-click to upload” placeholder) to upload or replace that image. Use the sliders beside each text field to resize. Wrap words in *asterisks* for an italic accent (e.g. Competing *Forces*). Text auto-shrinks so it never overlaps. <b>Parent</b> sets moves, text sizes and image zoom for every size; open Landscape, Square or Portrait to change just that size (marked ●) without touching the others, and use ↺ or Reset to follow the parent again. Use <b>All palettes</b> to preview and download this design in every palette, and <b>Backup JSON</b> to save or restore your work. Placeholders show in the preview only and are not exported. Sizes are common LinkedIn starting points; confirm current placement specs before publishing.</p>
+</main></div>
+<div class="modal" id="pm" hidden role="dialog" aria-modal="true" aria-label="All palettes"><div class="mbox"><div class="mhead"><h3>Every palette · <span id="pmName"></span></h3><div class="mact"><label>Preview size <select id="pmFmt"></select></label><label><input type="checkbox" id="pmAll"> ZIP all 3 sizes</label><button id="pmPng" class="primary">PNG ZIP · all palettes</button><button id="pmSvg">SVG ZIP · all palettes</button><button id="pmClose">Close</button></div></div><div class="mgrid" id="pmGrid"></div></div></div>
+<script>
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const FM={landscape:{n:'Landscape 1.91:1',w:1200,h:627},square:{n:'Square 1:1',w:1200,h:1200},portrait:{n:'Portrait 4:5',w:1080,h:1350}};
+const FONTS={serif:"Georgia,'Times New Roman',serif",pal:"'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif",didot:"Didot,'Bodoni MT','Playfair Display',Georgia,serif",sans:"'Helvetica Neue',Helvetica,Arial,sans-serif"};
+const SANS=FONTS.sans;
+const PAL={navy:{n:'Navy & Sky',dark:'#10234a',paper:'#f2f0f0',accent:'#8fd0fb',ink2:'#2d4f8f'},forest:{n:'Forest & Cream',dark:'#14352f',paper:'#f6f1e7',accent:'#b8dca6',ink2:'#1f5c4d'},gold:{n:'Midnight & Gold',dark:'#0b0f1a',paper:'#efeae0',accent:'#d9b26a',ink2:'#8a6a2a'},coral:{n:'Graphite & Coral',dark:'#1d2127',paper:'#f3f1ee',accent:'#ff8a73',ink2:'#c4472e'},plum:{n:'Plum & Lilac',dark:'#2a1745',paper:'#f4f0f7',accent:'#cdb4f5',ink2:'#6a3fb0'}};
+const hex2=h=>{h=h.replace('#','');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
+const toHex=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+const mix=(a,b,t)=>{const x=hex2(a),y=hex2(b);return toHex(x.map((v,i)=>v+(y[i]-v)*t))};
+const pc=s=>{const [h,a]=String(s).split('@');return{h,a:a===undefined?1:+a,r:hex2(h)}};
+const rgba=s=>{const c=pc(s);return `rgba(${c.r.join(',')},${c.a})`};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const MC=document.createElement('canvas').getContext('2d');
+
+/* ---------- state ----------
+   layout[template][scope] = { off:{id:{dx,dy}}, scale:{id:n}, asset:{slot:{zoom,px,py}} }
+   scope = 'parent' (controls every size) or 'landscape' | 'square' | 'portrait' (overrides only that size).
+   A size uses its own value if it has one, otherwise the parent's. */
+const S={tpl:'announce',fmt:'portrait',scope:'portrait',hideOthers:false,theme:{...PAL.navy},palette:'navy',brand:'YOUR BRAND',showBrand:true,fontHead:'serif',content:{},layout:{},assets:{},sel:null,hits:[]};
+const SCOPES=['parent','landscape','square','portrait'],has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const newBucket=()=>({off:{},scale:{},asset:{}}),newLayout=()=>({parent:newBucket(),landscape:newBucket(),square:newBucket(),portrait:newBucket()});
+function rget(tpl,scope,kind,key){const L=S.layout[tpl];if(scope!=='parent'&&has(L[scope][kind],key))return L[scope][kind][key];return L.parent[kind][key]}
+const isOver=(tpl,scope,kind,key)=>scope!=='parent'&&has(S.layout[tpl][scope][kind],key);
+const bkt=()=>S.layout[S.tpl][S.scope];
+const overCount=(tpl,scope)=>{const b=S.layout[tpl][scope];return Object.keys(b.off).length+Object.keys(b.scale).length+Object.keys(b.asset).length};
+
+/* ---------- drawing backends ---------- */
+class NG{constructor(){this.svg=false}begin(){}end(){}hit(){}rect(){}line(){}circle(){}arc(){}poly(){}text(){}image(){}ph(){}grad(...a){return{g:a}}}
+const NGI=new NG();
+class CG{
+ constructor(ctx,o={}){this.c=ctx;this.ex=!!o.exporting;this.hits=[];this.svg=false}
+ grad(x0,y0,x1,y1,st){return{g:[x0,y0,x1,y1,st]}}
+ fill(f){const c=this.c;if(typeof f==='string')c.fillStyle=rgba(f);else{const[x0,y0,x1,y1,st]=f.g;const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(([o,col])=>g.addColorStop(o,rgba(col)));c.fillStyle=g}}
+ begin(dx,dy){this.c.save();this.c.translate(dx,dy)} end(){this.c.restore()}
+ hit(id,x,y,w,h,slot){this.hits.push({id,x,y,w,h,slot})}
+ rect(x,y,w,h,f,o={}){const c=this.c;c.beginPath();if(o.r&&c.roundRect)c.roundRect(x,y,w,h,o.r);else c.rect(x,y,w,h);if(f){this.fill(f);c.fill()}if(o.stroke){c.strokeStyle=rgba(o.stroke);c.lineWidth=o.lw||1;c.stroke()}}
+ line(x1,y1,x2,y2,col,lw){const c=this.c;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=rgba(col);c.lineWidth=lw;c.stroke()}
+ circle(cx,cy,r,f,o={}){const c=this.c;c.beginPath();c.arc(cx,cy,r,0,6.2832);if(f){this.fill(f);c.fill()}if(o.stroke){c.strokeStyle=rgba(o.stroke);c.lineWidth=o.lw||1;c.stroke()}}
+ arc(cx,cy,r,a0,a1,col,lw){const c=this.c;c.beginPath();c.arc(cx,cy,r,a0,a1);c.strokeStyle=rgba(col);c.lineWidth=lw;c.lineCap='round';c.stroke()}
+ poly(p,f){const c=this.c;c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();this.fill(f);c.fill()}
+ text(t,x,y,s){const c=this.c;c.font=`${s.italic?'italic ':''}${s.wt} ${s.size}px ${s.fam}`;c.fillStyle=rgba(s.color);c.textBaseline='alphabetic';c.textAlign='left';const ls='letterSpacing' in c;if(ls)c.letterSpacing=(s.ls||0)+'px';c.fillText(t,x,y);if(ls)c.letterSpacing='0px'}
+ image(img,x,y,w,h,o){const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,z=o.zoom||1;const s=o.mode==='cover'?Math.max(w/iw,h/ih)*Math.max(1,z):Math.min(w/iw,h/ih)*z;const dw=iw*s,dh=ih*s,dx=x+(w-dw)*o.px,dy=y+(h-dh)*o.py,c=this.c;if(o.mode==='cover'||o.clip){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.drawImage(img,dx,dy,dw,dh);c.restore()}else c.drawImage(img,dx,dy,dw,dh)}
+ ph(kind,x,y,w,h){if(this.ex)return;const c=this.c,m=Math.min(w,h),cx=x+w/2;c.save();
+  if(kind==='photo'){this.rect(x,y,w,h,this.grad(x,y,x+w,y+h,[[0,'#6f8fc0@.6'],[1,'#2b4270@.6']]));c.fillStyle='rgba(255,255,255,.35)'}
+  else c.fillStyle='rgba(110,135,180,.45)';
+  if(kind==='product'){const u=m/6;[[.1,.45,.22,.55],[.4,.3,.22,.7],[.68,.5,.2,.5]].forEach(([a,b,cw,ch])=>{c.beginPath();c.roundRect(x+w*a,y+h*b,w*cw,h*ch,u/2);c.fill()})}
+  else{c.beginPath();c.arc(cx,y+h*.36,m*.14,0,6.2832);c.fill();c.beginPath();c.ellipse(cx,y+h*.98,m*.34,m*.3,0,Math.PI,2*Math.PI);c.fill()}
+  c.fillStyle='rgba(255,255,255,.7)';c.font=`600 ${Math.max(10,m*.05)}px ${SANS}`;c.textAlign='center';c.fillText('Double-click to upload',cx,y+h*(kind==='photo'?.8:.92));c.restore()}
+ finish(sel,sc){if(!sel)return;const r=this.hits.find(h=>h.id===sel);if(!r)return;const c=this.c;c.save();c.setLineDash([10*sc,6*sc]);c.lineWidth=3*sc;c.strokeStyle='#ffffff';c.strokeRect(r.x-6*sc,r.y-6*sc,r.w+12*sc,r.h+12*sc);c.lineDashOffset=8*sc;c.strokeStyle='#7462ed';c.strokeRect(r.x-6*sc,r.y-6*sc,r.w+12*sc,r.h+12*sc);c.restore()}
+}
+class SG{
+ constructor(w,h){this.w=w;this.h=h;this.o=[];this.d=[];this.n=0;this.svg=true}
+ grad(x0,y0,x1,y1,st){return{g:[x0,y0,x1,y1,st]}}
+ P(f,k='fill'){if(!f)return `${k}="none"`;if(typeof f==='string'){const c=pc(f);return `${k}="${c.h}"${c.a<1?` ${k}-opacity="${+c.a.toFixed(3)}"`:''}`}const id='g'+(this.n++);const[x0,y0,x1,y1,st]=f.g;this.d.push(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}">${st.map(([o,col])=>{const c=pc(col);return `<stop offset="${o}" stop-color="${c.h}" stop-opacity="${+c.a.toFixed(3)}"/>`}).join('')}</linearGradient>`);return `${k}="url(#${id})"`}
+ begin(dx,dy){this.o.push(`<g transform="translate(${+dx.toFixed(2)} ${+dy.toFixed(2)})">`)} end(){this.o.push('</g>')} hit(){}
+ rect(x,y,w,h,f,o={}){this.o.push(`<rect x="${+x.toFixed(2)}" y="${+y.toFixed(2)}" width="${+w.toFixed(2)}" height="${+h.toFixed(2)}"${o.r?` rx="${o.r}"`:''} ${this.P(f)}${o.stroke?` ${this.P(o.stroke,'stroke')} stroke-width="${o.lw||1}"`:''}/>`)}
+ line(x1,y1,x2,y2,col,lw){this.o.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${this.P(col,'stroke')} stroke-width="${lw}"/>`)}
+ circle(cx,cy,r,f,o={}){this.o.push(`<circle cx="${cx}" cy="${cy}" r="${r}" ${this.P(f)}${o.stroke?` ${this.P(o.stroke,'stroke')} stroke-width="${o.lw||1}"`:''}/>`)}
+ arc(cx,cy,r,a0,a1,col,lw){const p=a=>`${+(cx+r*Math.cos(a)).toFixed(2)} ${+(cy+r*Math.sin(a)).toFixed(2)}`;this.o.push(`<path d="M${p(a0)} A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${p(a1)}" fill="none" ${this.P(col,'stroke')} stroke-width="${lw}" stroke-linecap="round"/>`)}
+ poly(p,f){this.o.push(`<polygon points="${p.map(q=>q.map(v=>+v.toFixed(2)).join(',')).join(' ')}" ${this.P(f)}/>`)}
+ text(t,x,y,s){this.o.push(`<text x="${+x.toFixed(2)}" y="${+y.toFixed(2)}" font-family="${esc(s.fam)}" font-size="${+s.size.toFixed(2)}" font-weight="${s.wt}"${s.italic?' font-style="italic"':''} ${this.P(s.color)}${s.ls?` letter-spacing="${+s.ls.toFixed(2)}"`:''} xml:space="preserve">${esc(t)}</text>`)}
+ image(img,x,y,w,h,o){this.o.push(`<!-- image slot: ${o.id} (image intentionally omitted) -->`)}
+ ph(){}
+ out(){return `<svg xmlns="http://www.w3.org/2000/svg" width="${this.w}" height="${this.h}" viewBox="0 0 ${this.w} ${this.h}"><defs>${this.d.join('')}</defs>${this.o.join('')}</svg>`}
+}
+
+/* ---------- text engine ---------- */
+const tok=p=>{let em=false,cur='',ws=[];const flush=()=>{if(cur){ws.push({t:cur,em});cur=''}};for(const ch of p){if(ch==='*'){flush();em=!em}else if(ch===' ')flush();else cur+=ch}flush();return ws};
+function layoutText(D,str,x,y,maxW,o){
+ const fam=o.font==='head'?D.fh:SANS,wt=o.weight||400,size=o.size,ls=(o.ls||0)*size;
+ let s=String(str);if(o.upper)s=s.toUpperCase();
+ const fnt=em=>`${(em||o.italic)?'italic ':''}${wt} ${size}px ${fam}`;
+ const wd=(t,em)=>{MC.font=fnt(em);return MC.measureText(t).width+ls*[...t].length};
+ const sp=em=>{MC.font=fnt(em);return MC.measureText(' ').width+ls};
+ const lines=[];
+ const fin=ws=>{const runs=[];for(const q of ws){const l=runs[runs.length-1];if(l&&l.em===q.em)l.t+=' '+q.t;else runs.push({t:q.t,em:q.em})}let cx=0;runs.forEach((r,i)=>{if(i)cx+=sp(runs[i-1].em);r.dx=cx;r.w=wd(r.t,r.em);cx+=r.w});return{runs,w:cx}};
+ for(const p of s.split('\n')){const words=tok(p);if(!words.length){lines.push({runs:[],w:0});continue}let cur=[],cw=0;for(const q of words){q.w=wd(q.t,q.em);const add=cur.length?sp(cur[cur.length-1].em)+q.w:q.w;if(cur.length&&cw+add>maxW){lines.push(fin(cur));cur=[q];cw=q.w}else{cur.push(q);cw+=add}}lines.push(fin(cur))}
+ const lh=size*(o.lh||1.15);let mn=1e9,mx=-1e9;
+ lines.forEach((l,i)=>{l.ax=o.align==='center'?x+(maxW-l.w)/2:o.align==='right'?x+maxW-l.w:x;l.by=y+i*lh+lh/2+size*.32;if(l.w){mn=Math.min(mn,l.ax);mx=Math.max(mx,l.ax+l.w)}});
+ if(mn>mx){mn=x;mx=x}
+ return{lines,size,fam,wt,ls,lh,h:lines.length*lh,bx:mn,by:y,bw:mx-mn,bh:lines.length*lh};
+}
+function paintLines(D,L,o){if(D.dry)return;for(const l of L.lines)for(const r of l.runs)D.G.text(r.t,l.ax+r.dx,l.by,{fam:L.fam,size:L.size,wt:L.wt,italic:r.em||o.italic,color:r.em&&o.accent?o.accent:o.color,ls:L.ls})}
+const szOf=(D,id,o)=>o.size*D.u*D.k*D.sc(id);
+const meas=(D,id,str,maxW,o)=>layoutText(D,str,0,0,maxW,{...o,size:szOf(D,id,o)});
+function el(D,id,x,y,w,h,fn,slot){if(D.dry)return;const f=D.offOf(id),ox=f.dx*D.w,oy=f.dy*D.h;D.G.hit(id,x+ox,y+oy,w,h,slot);D.G.begin(ox,oy);fn();D.G.end()}
+function txt(D,id,str,x,y,maxW,o){
+ if(str==null||!String(str).trim())return{h:0,w:0};
+ const oo={...o,size:szOf(D,id,o)};if(o.box){x=o.box[0];maxW=o.box[1]}let L=layoutText(D,str,x,y,maxW,oo);
+ if(o.vbox)L=layoutText(D,str,x,y+(o.vbox-L.h)/2,maxW,oo);
+ const hb=o.hit||[L.bx,L.by,L.bw,L.bh];
+ el(D,id,hb[0],hb[1],hb[2],hb[3],()=>{if(o.deco)o.deco(L);paintLines(D,L,oo)},o.slot);
+ return{h:o.vbox||L.h,w:L.bw};
+}
+function pic(D,id,slot,x,y,w,h,o={}){
+ const a=D.assets[slot],mode=o.mode||'cover';
+ el(D,id,x,y,w,h,()=>{if(o.back)D.G.rect(x,y,w,h,o.back);if(o.deco)o.deco();if(a&&a.img)D.G.image(a.img,x,y,w,h,{mode,zoom:a.zoom,px:a.px??o.px??.5,py:a.py??o.py??.5,id:slot,clip:o.clip});else if(o.ph)D.G.ph(o.ph,x,y,w,h)},slot);
+}
+function bgBase(D,fallback,over){const{G,w,h}=D;fallback();const a=D.assets.bg;if(a&&a.img)G.image(a.img,0,0,w,h,{mode:'cover',zoom:a.zoom,px:a.px??.5,py:a.py??.5,id:'bg'});if(over)over()}
+function tab(D,x,y,w,h,st){
+ if(!D.show)return;const T=D.T,fill=st==='accent'?T.accent:T.dark,tc=st==='accent'?T.dark:st==='dark'?T.paper:T.accent;
+ el(D,'tab',x,y,w,h,()=>{D.G.rect(x,y,w,h,fill);const a=D.assets.brand,useImg=a&&a.img;
+  if(useImg)D.G.image(a.img,x+w*.12,y+h*.18,w*.76,h*.64,{mode:'contain',zoom:a.zoom,px:a.px??.5,py:a.py??.5,id:'brand',clip:true});
+  if(!useImg||D.G.svg){const o={size:Math.min(h*.26,w*.092)*D.sc('tab'),weight:500,font:'head',ls:.14,upper:true,align:'center',color:tc,lh:1};const L0=layoutText(D,D.brand,0,0,w*.92,o);paintLines(D,layoutText(D,D.brand,x+w*.04,y+(h-L0.h)/2,w*.92,o),o)}});
+}
+function logoBlock(D,x,y,w,h,box){
+ const{T}=D,a=D.assets.logo,deco=box?()=>D.G.rect(x,y,w,h,null,{stroke:T.dark,lw:3*D.u}):null;
+ if(a&&a.img)pic(D,'partner','logo',x,y,w,h,{mode:'contain',deco});
+ if(!(a&&a.img)||D.G.svg){const base={size:76,weight:800,align:'center',color:T.dark,lh:1},nat=D.c.partner&&D.c.partner.trim()?meas(D,'partner',D.c.partner,1e6,base):null,fit=nat?Math.min(1,w*.86/Math.max(nat.bw,1),h*.62/nat.size):1;txt(D,'partner',D.c.partner,x+w*.06,y,1e6,{...base,size:76*fit,vbox:h,hit:[x,y,w,h],deco,box:[x+w*.06,w*.88],slot:'logo'})}
+}
+function icon(G,cx,cy,r,col,lw){G.circle(cx,cy,r*.5,null,{stroke:col,lw});G.poly([[cx-r*.15,cy-r*.26],[cx-r*.15,cy+r*.26],[cx+r*.28,cy]],col);G.arc(cx,cy,r*.8,-.85,.85,col,lw);G.arc(cx,cy,r*.8,Math.PI-.85,Math.PI+.85,col,lw)}
+
+/* ---------- templates ---------- */
+function announce(D,v){
+ const{G,w,h,T,c,L,P}=D,g=D.g;
+ bgBase(D,()=>{G.rect(0,0,w,h,G.grad(0,0,w,h,[[0,mix(T.dark,'#000000',.25)],[.5,mix(T.dark,T.accent,.3)],[1,mix(T.dark,'#000000',.3)]]));for(let i=0;i<16;i++)G.rect(i*w/16,0,w/32*(1+Math.abs(Math.sin(i))),h,T.accent+'@'+(.04+.07*Math.abs(Math.sin(i*2.3))).toFixed(2))},()=>G.rect(0,0,w,h,'#000000@.15'));
+ let cx=w*.085,cw=w*.83,cy=h*.07,ch=h*(v.frame?.86:.73);if(L){cx=w*.04;cw=w*.58;cy=h*.08;ch=h*.84}
+ G.rect(cx,cy,cw,ch,T.paper);
+ const tw=L?cw*.4:cw*.43,th=tw/2.45;tab(D,cx+(cw-tw)/2,cy,tw,th,v.tab);
+ if(v.frame){if(L)pic(D,'photo','photo',w*.65,h*.18,w*.31,h*.64,{mode:'cover',ph:'photo'});else{const bw=cw*.62,by=h*(P?.73:.74);pic(D,'photo','photo',cx+(cw-bw)/2,by,bw,h-by,{mode:'cover',ph:'photo',back:T.dark})}}
+ else{if(L)pic(D,'photo','photo',w*.63,h*.1,w*.35,h*.8,{mode:'contain',py:.5,ph:'product'});else pic(D,'photo','photo',w*.03,h*.66,w*.94,h*.34,{mode:'contain',py:1,ph:'product'})}
+ let y=cy+th+g(L?20:48);const tx=cx+cw*.08,tm=cw*.84;
+ let r=txt(D,'headline',c.headline,tx,y,tm,{size:66,font:'head',align:'center',color:T.dark,lh:1.12});y+=r.h+g(L?12:28);
+ const lbw=tm*.6,lbh=g(L?64:(P?150:128));logoBlock(D,tx+(tm-lbw)/2,y,lbw,lbh,v.box);y+=lbh+g(L?12:28);
+ r=txt(D,'body',c.body,tx,y,tm,{size:31,align:'center',color:v.frame?T.dark:T.ink2,italic:v.italic,lh:1.3});y+=r.h+g(L?12:32);
+ r=txt(D,'cta',c.cta,tx,y,tm,{size:24,weight:800,ls:.08,upper:true,align:'center',color:v.frame?T.ink2:T.dark});y+=r.h;
+ const limit=L?cy+ch-g(22):h*(v.frame?(P?.72:.73):.715);
+ return y-limit;
+}
+function split(D){
+ const{G,w,h,T,c,L,P}=D,g=D.g;let ph,pn;
+ if(L){ph=[w*.5,0,w*.5,h];pn=[0,0,w*.5,h]}else{const t=h*(P?.44:.46);ph=[0,0,w,t];pn=[0,t,w,h-t]}
+ G.rect(0,0,w,h,T.paper);G.rect(...pn,T.paper);
+ pic(D,'photo','photo',...ph,{mode:'cover',ph:'photo',back:mix(T.dark,T.accent,.3)});
+ const band=L?h*.2:h*(P?.115:.14),pad=w*(L?.045:.065);
+ G.rect(pn[0],h-band,pn[2],band,T.dark);
+ let y=pn[1]+g(L?36:42);
+ let r=txt(D,'headline',c.headline,pn[0]+pad,y,pn[2]-2*pad,{size:76,font:'head',weight:700,color:T.dark,lh:1.08});y+=r.h+g(18);
+ r=txt(D,'body',c.body,pn[0]+pad,y,pn[2]-2*pad,{size:L?33:34,color:T.dark,lh:1.3});y+=r.h;
+ txt(D,'byline',c.byline,pn[0]+pad,h-band,pn[2]-2*pad,{size:L?23:27,weight:800,ls:.06,upper:true,color:T.paper,vbox:band});
+ return y-(h-band-g(18));
+}
+function spot(D){
+ const{G,w,h,T,c,L,P}=D,g=D.g;
+ bgBase(D,()=>{G.rect(0,0,w,h,G.grad(0,0,0,h,[[0,mix(T.dark,'#000000',.2)],[1,mix(T.dark,T.ink2,.55)]]));const n=8;for(let i=0;i<n;i++){const cx=w*i/(n-1),cy=h*(.72+.14*Math.sin(i*1.7)),s=w*(.2+.07*(i%3));G.poly([[cx,cy-s],[cx+s,cy],[cx,cy+s],[cx-s,cy]],T.accent+'@'+(.04+.03*(i%3)).toFixed(2))}},()=>G.rect(0,0,w,h,T.dark+'@.5'));
+ const x0=L?w*.06:w*.07,mw=L?w*.44:w*.86,al=L?'left':'center',tw=L?w*.2:w*.34,th=tw/2.45;
+ tab(D,L?x0:(w-tw)/2,0,tw,th,'accent');
+ if(L)pic(D,'photo','photo',w*.5,0,w*.5,h,{mode:'contain',px:.6,py:1,ph:'person'});else pic(D,'photo','photo',w*.36,h*.44,w*.64,h*.56,{mode:'contain',px:.85,py:1,ph:'person'});
+ let y=th+g(L?26:56);
+ const eo={size:L?36:44,weight:800,ls:.1,upper:true,color:T.accent};
+ if(c.eyebrow&&c.eyebrow.trim()){const m=meas(D,'eyebrow',c.eyebrow,mw,eo),ic=m.size*1.4,tot=ic+g(14)+m.bw,ex=al==='left'?x0:(w-tot)/2;
+  txt(D,'eyebrow',c.eyebrow,ex+ic+g(14),y,mw,{...eo,hit:[ex,y,tot,m.h],deco:()=>icon(G,ex+ic/2,y+m.h/2,ic/2,T.accent,g(4))});y+=m.h+g(16)}
+ let r=txt(D,'name',c.name,x0,y,mw,{size:L?78:112,font:'head',weight:500,color:'#ffffff',align:al,lh:1.05});y+=r.h+g(6);
+ r=txt(D,'role',c.role,x0,y,mw,{size:L?26:32,font:'head',italic:true,color:'#ffffff',align:al,lh:1.25});y+=r.h+g(L?30:64);
+ const bx=x0,sx=bx+g(26),sm=P?w*.32:(L?w*.38:w*.34);
+ const s1=txt(D,'show',c.show,sx,y,sm,{size:L?38:50,weight:800,upper:true,color:'#ffffff',lh:1.14});
+ const s2=txt(D,'host',c.host,sx,y+s1.h+g(10),sm,{size:L?24:30,color:'#ffffff'});
+ const bh=s1.h+(s2.h?g(10)+s2.h:0);G.rect(bx,y,g(6),bh,T.accent);
+ return y+bh-h*.95;
+}
+function quote(D){
+ const{G,w,h,T,c,L,P}=D,g=D.g;
+ bgBase(D,()=>G.rect(0,0,w,h,G.grad(0,0,w,h,[[0,mix(T.dark,T.accent,.25)],[1,mix(T.dark,'#000000',.35)]])),()=>{if(L)G.rect(0,0,w,h,G.grad(0,0,w*.78,0,[[0,T.dark+'@.92'],[1,T.dark+'@0']]));else G.rect(0,0,w,h,G.grad(0,h*.2,0,h,[[0,T.dark+'@0'],[1,T.dark+'@.93']]))});
+ const pad=w*(L?.055:.07),mw=L?w*.5:w*.86;
+ const qo={size:L?66:(P?74:66),font:'head',color:'#ffffff',lh:1.15},ao={size:28,weight:800,ls:.08,upper:true,color:T.accent};
+ const qh=meas(D,'quote',c.quote,mw,qo).h,ah=c.attrib&&c.attrib.trim()?meas(D,'attrib',c.attrib,mw,ao).h:0,gap=g(26),tot=qh+(ah?gap+ah:0);
+ let y,over;if(L){y=(h-tot)/2;over=tot-(h-2*pad)}else{y=h-pad-tot;over=h*.3-y}
+ txt(D,'quote',c.quote,pad,y,mw,qo);if(ah)txt(D,'attrib',c.attrib,pad,y+qh+gap,mw,ao);
+ return over;
+}
+function dual(D){
+ const{G,w,h,T,c,L,P}=D,g=D.g,sw=w*(L?.05:.09),W=w-sw;
+ G.rect(0,0,w,h,T.paper);G.rect(W,0,sw,h,G.grad(W,0,w,h,[[0,mix(T.dark,'#000000',.1)],[1,T.ink2]]));
+ const sa=D.assets.bg;if(sa&&sa.img)G.image(sa.img,W,0,sw,h,{mode:'cover',zoom:sa.zoom,px:sa.px??.5,py:sa.py??.5,id:'bg'});
+ const pad=W*.06,rowH=(h-2*pad)/2,gap=g(16),R=g(98),phH=Math.min(Math.min(W*.3,rowH*.8)*1.12,rowH-R),phW=phH/1.12,tw=W-2*pad-phW-g(36);let over=-1e9;
+ [1,2].forEach(i=>{const rt=pad+(i-1)*rowH+(rowH-(phH+R))/2,px=W-pad-phW,pid=i===1?'photo':'photo2';
+  pic(D,pid,pid,px,rt,phW,phH,{mode:'cover',py:.15,ph:'person',back:T.ink2});
+  const q=txt(D,'quote'+i,c['quote'+i],pad,rt,tw,{size:31,color:T.dark,lh:1.3}),ly=rt+phH;
+  G.line(pad,ly,px+phW,ly,T.dark,g(2));G.circle(pad,ly,g(5),T.dark);
+  const n=txt(D,'name'+i,c['name'+i],pad,ly+gap,W-2*pad,{size:28,weight:800,upper:true,ls:.05,color:T.dark});
+  const r=txt(D,'role'+i,c['role'+i],pad,ly+gap+n.h+g(4),W-2*pad,{size:24,color:T.dark,lh:1.25});
+  over=Math.max(over,q.h+gap-phH,ly+gap+n.h+r.h+g(4)-(pad+i*rowH));});
+ return over;
+}
+function congrats(D){
+ const{G,w,h,T,c,L,P}=D,g=D.g;
+ bgBase(D,()=>{G.rect(0,0,w,h,G.grad(0,0,w,h,[[0,T.paper],[1,mix(T.paper,T.accent,.3)]]));for(let i=0;i<5;i++)G.arc(w*(.1+.16*i),h*.1,w*(.35+.08*i),.3,2.5,'#ffffff@.45',w*.03)},()=>G.rect(0,0,w,h,T.paper+'@.55'));
+ const band=h*(L?.14:.13);G.rect(0,h-band,w,band,T.ink2);
+ if(L)pic(D,'photo','photo',w*.55,h*.04,w*.45,h*.96,{mode:'contain',px:.9,py:1,ph:'person'});else pic(D,'photo','photo',w*.48,h*.44,w*.52,h*.56,{mode:'contain',px:.9,py:1,ph:'person'});
+ const x0=L?w*.055:w*.07,mw=L?w*.5:w*.86,al=L?'left':'center',tw=L?w*.2:w*.34,th=tw/2.45;
+ tab(D,L?x0:(w-tw)/2,0,tw,th,'darkAccent');let y=th+g(L?22:56);
+ let r=txt(D,'eyebrow',c.eyebrow,x0,y,mw,{size:L?26:34,weight:800,ls:.1,upper:true,color:T.dark,align:al});y+=r.h+g(8);
+ r=txt(D,'name',c.name,x0,y,mw,{size:L?70:100,font:'head',weight:500,color:T.ink2,align:al,lh:1.05});y+=r.h+g(8);
+ r=txt(D,'role',c.role,x0,y,mw,{size:L?24:32,font:'head',italic:true,color:T.dark,align:al,lh:1.25});y+=r.h+g(L?26:60);
+ const sx=x0+g(26),sm=L?w*.42:w*.4;
+ const k=txt(D,'kicker',c.kicker,sx,y,sm,{size:L?22:30,weight:800,ls:.1,upper:true,color:T.ink2});
+ const a=txt(D,'award',c.award,sx,y+k.h+g(8),sm,{size:L?36:52,font:'head',color:T.dark,lh:1.15});
+ G.rect(x0,y,g(6),k.h+g(8)+a.h,T.ink2);
+ return y+k.h+g(8)+a.h-(h-band-g(20));
+}
+function hero(D){
+ const{G,w,h,T,c,L}=D,g=D.g,light=c.tone==='Light text';
+ bgBase(D,()=>{G.rect(0,0,w,h,G.grad(0,0,0,h,[[0,mix(T.accent,'#ffffff',.35)],[.7,mix(T.accent,T.paper,.5)],[1,mix(T.dark,T.accent,.4)]]));for(let i=0;i<12;i++){const bh=h*(.14+.3*Math.abs(Math.sin(i*1.9)));G.rect(w*i/12+3,h*.78-bh,w/12-6,bh,mix(T.dark,T.accent,.55)+'@.4')}G.rect(0,h*.78,w,h*.22,T.dark+'@.35')},()=>G.rect(0,0,w,h,light?G.grad(0,0,0,h*.8,[[0,'#000000@.55'],[1,'#000000@0']]):G.grad(0,0,0,h*.8,[[0,T.paper+'@.55'],[1,T.paper+'@0']])));
+ const tw=L?w*.2:w*.3,th=tw/2.45;tab(D,(w-tw)/2,0,tw,th,'darkAccent');
+ let y=th+g(L?26:54);const col=light?'#ffffff':T.dark;
+ let r=txt(D,'headline',c.headline,w*.08,y,w*.84,{size:L?66:84,font:'head',align:'center',color:col,lh:1.1});y+=r.h;
+ if(c.sub&&c.sub.trim()){y+=g(16);r=txt(D,'sub',c.sub,w*.12,y,w*.76,{size:L?28:34,align:'center',color:col,lh:1.3});y+=r.h}
+ return y-h*(L?.62:.56);
+}
+function cover(D){
+ const{G,w,h,T,c,L,P}=D,g=D.g;
+ bgBase(D,()=>{G.rect(0,0,w,h,G.grad(0,0,w,h,[[0,mix(T.dark,'#6a3fb0',.5)],[1,mix(T.dark,T.ink2,.5)]]));for(let i=0;i<7;i++){G.line(-w*.1+i*w*.2,h*1.05,w*(.3+i*.18),-h*.05,T.accent+'@.14',w*(.015+.01*(i%3)))}},()=>{G.rect(0,h*.3,w,h*.7,G.grad(0,h*.3,0,h,[[0,T.dark+'@0'],[1,T.dark+'@.9']]));G.rect(0,0,w,h*.2,G.grad(0,0,0,h*.2,[[0,'#000000@.3'],[1,'#000000@0']]))});
+ const tw=L?w*.2:w*.34,th=tw/2.45;tab(D,L?w*.055:(w-tw)/2,0,tw,th,'accent');
+ const pad=w*(L?.055:.07),mw=w-2*pad,ho={size:L?92:(P?150:130),font:'head',weight:400,color:'#ffffff',lh:.98,accent:T.accent},so={size:L?26:36,color:'#ffffff',lh:1.3},lo={size:26,weight:800,ls:.08,upper:true,color:T.dark};
+ const hasS=c.sub&&c.sub.trim(),hasL=c.label&&c.label.trim(),sH=hasS?meas(D,'sub',c.sub,mw*(L?.7:.9),so).h:0,hH=meas(D,'headline',c.headline,mw,ho).h,lm=hasL?meas(D,'label',c.label,mw,lo):null,padY=g(14),padX=g(24),lH=hasL?lm.h+2*padY:0;
+ const g1=g(22),g2=g(26),tot=lH+(hasL?g1:0)+hH+(hasS?g2+sH:0),top=h-pad-tot;let y=top;
+ if(hasL){const px=pad,pw=lm.bw+2*padX;txt(D,'label',c.label,px+padX,y+padY,mw,{...lo,hit:[px,y,pw,lH],deco:()=>G.rect(px,y,pw,lH,T.paper)});y+=lH+g1}
+ txt(D,'headline',c.headline,pad,y,mw,ho);y+=hH;
+ if(hasS)txt(D,'sub',c.sub,pad,y+g2,mw*(L?.7:.9),so);
+ return (th+g(24))-top;
+}
+const TPL={
+ announce:{n:'Announcement card',draw:D=>announce(D,{tab:'dark'}),assets:{bg:'Background image',photo:'Product / cutout image',logo:'Partner logo'},
+  f:[['headline','Headline','area','Northbridge agrees to sell'],['partner','Partner name (if no logo)','text','NORTHWIND'],['body','Body','area','A leader in autonomous mobile robots and intelligent automation for production logistics'],['cta','Call to action','text','Swipe to read more →']]},
+ framed:{n:'Announcement + photo',draw:D=>announce(D,{tab:'accent',box:true,italic:true,frame:true}),assets:{bg:'Background image',photo:'Framed photo',logo:'Partner logo'},
+  f:[['headline','Headline','area','Northbridge commits new capital to'],['partner','Partner name (if no logo)','text','Halo Music'],['body','Body','area','Supporting the next phase of growth for the music rights platform'],['cta','Call to action','text','Swipe to read more →']]},
+ split:{n:'Split editorial',draw:split,assets:{photo:'Photo'},
+  f:[['headline','Headline','area','What are CEOs saying about 2027?'],['body','Body','area','Go inside our recent CEO Forum to learn why execution, AI and growth matter most.'],['byline','Byline','text','By Jane Doe and John Smith']]},
+ spot:{n:'Spotlight / podcast',draw:spot,assets:{bg:'Background image',photo:'Headshot (transparent PNG best)'},
+  f:[['eyebrow','Eyebrow','text','Tune in'],['name','Name','text','Jordan Ellis'],['role','Role','area','Co-Head of Global Financial Services'],['show','Show / title','area','Leaders & Legends Podcast'],['host','Host line','text','Sica | Fletcher']]},
+ quote:{n:'Quote on photo',draw:quote,assets:{bg:'Background photo'},
+  f:[['quote','Quote','area','“I think leading these days means an enormous amount of listening, and a willingness to acknowledge when you’re wrong.”'],['attrib','Attribution','text','– Jordan Ellis']]},
+ dual:{n:'Dual quote',draw:dual,assets:{photo:'Photo 1',photo2:'Photo 2',bg:'Side strip image'},
+  f:[['quote1','Quote 1','area','“Europe is undergoing a structural transformation to scale and modernize the defense industrial base.”'],['name1','Name 1','text','Alex Morgan'],['role1','Role 1','text','Managing Director'],['quote2','Quote 2','area','“We are excited for this to be the first European investment in our dedicated middle-market platform.”'],['name2','Name 2','text','Sam Rivera'],['role2','Role 2','text','Co-head of the Defense platform']]},
+ congrats:{n:'Congratulations',draw:congrats,assets:{bg:'Background texture (optional)',photo:'Portrait (transparent PNG best)'},
+  f:[['eyebrow','Eyebrow','text','Congratulations to'],['name','Name','text','Casey Morgan'],['role','Role','area','Head of EMEA, Global Chief Risk Officer, and Global General Counsel for Investments'],['kicker','Kicker','text','Named among'],['award','Award / headline','area','Fifty Most Influential in Private Equity 2026']]},
+ hero:{n:'Photo hero',draw:hero,assets:{bg:'Hero photo'},
+  f:[['headline','Headline','area','We’re opening our new Kuwait office'],['sub','Sub-headline (optional)','area',''],['tone','Text tone','select','Dark text',['Dark text','Light text']]]},
+ cover:{n:'Report cover',draw:cover,assets:{bg:'Cover image'},
+  f:[['label','Label','text','2027 Credit Outlook'],['headline','Headline (*word* = accent)','area','Competing\n*Forces*'],['sub','Sub-headline','area','Five themes for a market defined by new risks and opportunities']]}
+};
+for(const k in TPL){S.content[k]={};TPL[k].f.forEach(([key,,,def])=>S.content[k][key]=def);S.layout[k]=newLayout()}
+const SLOT={bg:[100,300],photo:[40,250],photo2:[40,250],logo:[40,250],brand:[40,200]};
+
+/* ---------- paint pipeline ---------- */
+let TH=null;function paintT(theme,tpl,fmt,G,scope){TH=theme||null;try{paint(tpl,fmt,G,scope)}finally{TH=null}}
+function resolveAssets(tpl,scope){const out={};for(const[slot,a]of Object.entries(S.assets)){const adj=rget(tpl,scope,'asset',slot)||{};out[slot]={img:a.img,url:a.url,zoom:adj.zoom||1,px:adj.px??null,py:adj.py??null}}return out}
+function mkD(tpl,fmt,G,k,dry,scope){scope=scope||fmt;const F=FM[fmt],w=F.w,h=F.h;return{tpl,fmt,G,w,h,k,dry,u:Math.min(w,h*1.5)/1080,g:px=>px*Math.min(w,h*1.5)/1080*k,L:w/h>1.4,P:h/w>1.2,T:TH||S.theme,c:S.content[tpl],fh:FONTS[S.fontHead],assets:resolveAssets(tpl,scope),sc:id=>rget(tpl,scope,'scale',id)||1,offOf:id=>rget(tpl,scope,'off',id)||{dx:0,dy:0},brand:S.brand,show:S.showBrand}}
+function paint(tpl,fmt,G,scope){let k=1;for(;k>.3;k-=.04)if(TPL[tpl].draw(mkD(tpl,fmt,NGI,k,true,scope))<=1)break;TPL[tpl].draw(mkD(tpl,fmt,G,k,false,scope))}
+function shot(fmt,scope){const F=FM[fmt],c=document.createElement('canvas');c.width=F.w;c.height=F.h;paint(S.tpl,fmt,new CG(c.getContext('2d'),{exporting:true}),scope||fmt);return c.toDataURL()}
+
+/* ---------- main UI ---------- */
+const cv=$('#cv');let raf=0,rafT=0;
+function renderMain(){const F=FM[S.fmt];cv.width=F.w;cv.height=F.h;const ctx=cv.getContext('2d');ctx.clearRect(0,0,F.w,F.h);const G=new CG(ctx,{exporting:false});paint(S.tpl,S.fmt,G,S.scope);G.finish(S.sel,F.w/1080);S.hits=G.hits}
+function renderThumbs(){document.querySelectorAll('.tp canvas').forEach(c=>{const tp=c.closest('.tp');if(tp.classList.contains('hide'))return;const id=tp.dataset.id,F=FM[S.fmt];const s=Math.min(240/F.w,150/F.h);c.width=Math.round(F.w*s);c.height=Math.round(F.h*s);c.style.width=c.width/2+'px';c.style.height=c.height/2+'px';const ctx=c.getContext('2d');ctx.setTransform(s,0,0,s,0,0);paint(id,S.fmt,new CG(ctx,{exporting:false}),S.scope)})}
+function renderOverview(){const root=$('#ovr');root.innerHTML='';for(const k in FM){const F=FM[k],s=Math.min(210/F.w,130/F.h),d=document.createElement('div');d.className='ovc'+(S.scope===k?' on':'');const c=document.createElement('canvas');c.width=Math.round(F.w*s*2);c.height=Math.round(F.h*s*2);c.style.width=F.w*s+'px';c.style.height=F.h*s+'px';const ctx=c.getContext('2d');ctx.setTransform(s*2,0,0,s*2,0,0);paint(S.tpl,k,new CG(ctx,{exporting:false}),k);const n=overCount(S.tpl,k),sp=document.createElement('span');sp.textContent=FM[k].n.split(' ')[0]+(n?` · ${n} customized`:' · follows parent');d.append(c,sp);d.onclick=()=>setScope(k);root.append(d)}}
+function afterChange(){renderThumbs();renderOverview();updateScope()}
+function schedule(all=true){if(!raf)raf=requestAnimationFrame(()=>{raf=0;renderMain()});if(all){clearTimeout(rafT);rafT=setTimeout(afterChange,120)}}
+
+for(const k in TPL){const b=document.createElement('div');b.className='tp';b.dataset.id=k;b.innerHTML=`<canvas></canvas><span>${TPL[k].n}</span>`;b.onclick=()=>{S.tpl=k;S.sel=null;buildRail();syncBrand();markTpl();updateScope();schedule()};$('#tpls').append(b)}
+function markTpl(){document.querySelectorAll('.tp').forEach(t=>{const on=t.dataset.id===S.tpl;t.classList.toggle('on',on);t.classList.toggle('hide',S.hideOthers&&!on)});$('#tplName').textContent=TPL[S.tpl].n;const hb=$('#tplHide');hb.textContent=S.hideOthers?'Show all templates':'Hide other templates';hb.classList.toggle('primary',S.hideOthers)}
+$('#tplHide').onclick=()=>{S.hideOthers=!S.hideOthers;markTpl();if(!S.hideOthers)renderThumbs()};
+const SEGS=[['parent','◆ Parent · all sizes'],...Object.keys(FM).map(k=>[k,`${FM[k].n.split(' ')[0]} ${FM[k].w}×${FM[k].h}`])];
+for(const[k,label]of SEGS){const b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML=`<span>${label}</span><i class="bd" hidden></i>`;b.onclick=()=>setScope(k);$('#fmts').append(b)}
+const pv=$('#pvFmt');for(const k in FM)pv.append(Object.assign(document.createElement('option'),{value:k,textContent:`${FM[k].n.split(' ')[0]} · ${FM[k].w}×${FM[k].h}`}));
+pv.onchange=()=>{S.fmt=pv.value;S.sel=null;updateScope();schedule()};
+function setScope(k){S.scope=k;if(k!=='parent')S.fmt=k;S.sel=null;buildRail();syncBrand();updateScope();schedule()}
+function updateScope(){
+ const par=S.scope==='parent';
+ document.querySelectorAll('#fmts button').forEach(b=>{const k=b.dataset.k;b.classList.toggle('on',k===S.scope);b.classList.toggle('par',k==='parent');const bd=$('.bd',b),n=k==='parent'?0:overCount(S.tpl,k);bd.textContent=n?n+' custom':'';bd.hidden=!n});
+ $('#pvWrap').hidden=!par;pv.value=S.fmt;
+ $('#scopeNote').innerHTML=par?`Editing the <b>Parent</b> layout for ${esc(TPL[S.tpl].n)}, shown at ${FM[S.fmt].n.split(' ')[0]} size. Moves, text sizes and image zoom set here flow to every size that hasn’t been customized.`:`Editing <b>${FM[S.scope].n.split(' ')[0]}</b> only. Changes here never affect the other sizes; anything you change is marked <b class="dot">●</b> and stops following the parent.`;
+ const rs=$('#reset');rs.textContent=par?'Reset parent':'Reset to parent';rs.title=par?'Clear the parent’s moves, sizes and zoom for this template':'Clear this size’s customizations so it follows the parent again';rs.disabled=overCount(S.tpl,S.scope)===0}
+
+/* rail: text fields */
+function decorate(d,key){const fl=d.querySelector('.fl'),ov=isOver(S.tpl,S.scope,'scale',key);let dot=fl.querySelector('.dot'),rs=fl.querySelector('.rs');
+ if(ov&&!dot){dot=document.createElement('b');dot.className='dot';dot.textContent=' ●';dot.title='Customized for this size';fl.querySelector('span').append(dot)}
+ if(!ov&&dot)dot.remove();
+ if(ov&&!rs){rs=document.createElement('button');rs.type='button';rs.className='rs';rs.textContent='↺';rs.title='Follow the parent again';rs.onclick=()=>{delete bkt().scale[key];const v=Math.round((rget(S.tpl,S.scope,'scale',key)||1)*100);d.querySelector('input[type=range]').value=v;d.querySelector('output').textContent=v+'%';decorate(d,key);schedule()};fl.append(rs)}
+ if(!ov&&rs)rs.remove()}
+function buildFields(){const root=$('#fields');root.innerHTML='';const t=TPL[S.tpl],c=S.content[S.tpl];
+ for(const[key,label,type,def,opts]of t.f){const d=document.createElement('div');d.className='f';d.dataset.key=key;
+  const sc=Math.round((rget(S.tpl,S.scope,'scale',key)||1)*100);
+  d.innerHTML=`<div class="fl"><span>${label}</span>${type==='select'?'':`<input type="range" min="50" max="200" value="${sc}" title="Text size"><output>${sc}%</output>`}</div>`;
+  let inp;
+  if(type==='select'){inp=document.createElement('select');opts.forEach(o=>{const op=document.createElement('option');op.textContent=o;inp.append(op)});inp.value=c[key]}
+  else if(type==='area'){inp=document.createElement('textarea');inp.value=c[key]}else{inp=document.createElement('input');inp.type='text';inp.value=c[key]}
+  inp.addEventListener('input',()=>{c[key]=inp.value;schedule()});inp.addEventListener('focus',()=>{S.sel=key;schedule(false);hl()});
+  d.append(inp);const r=d.querySelector('input[type=range]');if(r){r.addEventListener('input',()=>{bkt().scale[key]=r.value/100;d.querySelector('output').textContent=r.value+'%';decorate(d,key);schedule()});decorate(d,key)}root.append(d)}}
+function hl(){document.querySelectorAll('#fields .f').forEach(f=>f.classList.toggle('hl',f.dataset.key===S.sel))}
+
+/* rail: asset rows (the image is shared; zoom/position belong to the layout) */
+const FILES={};
+const GRID=[[0,0],[.5,0],[1,0],[0,.5],[.5,.5],[1,.5],[0,1],[.5,1],[1,1]],ARR=['↖','↑','↗','←','●','→','↙','↓','↘'];
+const adjOf=slot=>({zoom:1,px:null,py:null,...(rget(S.tpl,S.scope,'asset',slot)||{})});
+const setAdj=(slot,patch)=>{bkt().asset[slot]={...adjOf(slot),...patch}};
+function clearAssetAdj(slot){for(const t in S.layout)for(const sc of SCOPES)delete S.layout[t][sc].asset[slot]}
+function assetRow(slot,label){
+ const d=document.createElement('div');d.className='asset';const[zmin,zmax]=SLOT[slot];
+ d.innerHTML=`<div class="name">${label}<b class="dot" hidden> ●</b></div><div class="arow"><div class="aleft"><label class="up">Upload<input type="file" accept="image/*"></label><img class="thumb" alt=""><span class="none">None</span></div><div class="pos"></div></div><div class="inl"><label>Zoom</label><input type="range" min="${zmin}" max="${zmax}" value="100"><output>100%</output><button class="rs" type="button" title="Follow the parent again" hidden>↺</button><button class="rm" type="button">Remove</button></div>`;
+ const file=$('input[type=file]',d);FILES[slot]=file;const th=$('.thumb',d),none=$('.none',d),z=$('input[type=range]',d),zo=$('output',d),pos=$('.pos',d),rs=$('.rs',d),dot=$('.dot',d);
+ GRID.forEach(([px,py],i)=>{const b=document.createElement('button');b.type='button';b.textContent=ARR[i];b.title='Focus / align';b.onclick=()=>{if(!S.assets[slot])return;setAdj(slot,{px,py});sync();schedule()};pos.append(b)});
+ function sync(){const a=S.assets[slot],adj=adjOf(slot),ov=isOver(S.tpl,S.scope,'asset',slot);th.classList.toggle('on',!!a);none.style.display=a?'none':'';if(a)th.src=a.url;z.disabled=!a;$('.rm',d).disabled=!a;const zz=Math.round(adj.zoom*100);z.value=zz;zo.textContent=zz+'%';[...pos.children].forEach((b,i)=>b.classList.toggle('on',!!a&&adj.px!=null&&GRID[i][0]===adj.px&&GRID[i][1]===adj.py));d.classList.toggle('ov',ov);dot.hidden=!ov;rs.hidden=!ov}
+ file.onchange=e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Please choose an image file.');return}const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{S.assets[slot]={img:im,url:r.result};sync();schedule()};im.onerror=()=>alert('That image could not be read.');im.src=r.result};r.readAsDataURL(f);file.value=''};
+ z.oninput=()=>{if(!S.assets[slot])return;setAdj(slot,{zoom:z.value/100});sync();schedule()};
+ rs.onclick=()=>{delete bkt().asset[slot];sync();schedule()};
+ $('.rm',d).onclick=()=>{delete S.assets[slot];clearAssetAdj(slot);sync();schedule()};
+ sync();d.sync=sync;return d}
+function buildAssets(){const root=$('#assets');root.innerHTML='';for(const[slot,label]of Object.entries(TPL[S.tpl].assets))root.append(assetRow(slot,label))}
+function buildRail(){buildFields();buildAssets();hl()}
+
+/* brand section */
+const brandRow=assetRow('brand','Brand mark (replaces tab text)');$('#brandAsset').append(brandRow);
+$('#brand').oninput=e=>{S.brand=e.target.value;schedule()};
+$('#tabsz').oninput=e=>{bkt().scale.tab=e.target.value/100;$('#tabszo').textContent=e.target.value+'%';decorate($('#tabF'),'tab');schedule()};
+function syncBrand(){brandRow.sync();const v=Math.round((rget(S.tpl,S.scope,'scale','tab')||1)*100);$('#tabsz').value=v;$('#tabszo').textContent=v+'%';decorate($('#tabF'),'tab')}
+$('#showBrand').onchange=e=>{S.showBrand=e.target.checked;schedule()};
+$('#fontHead').onchange=e=>{S.fontHead=e.target.value;schedule()};
+const palSel=$('#palette');for(const k in PAL){const o=document.createElement('option');o.value=k;o.textContent=PAL[k].n;palSel.append(o)}palSel.append(Object.assign(document.createElement('option'),{value:'custom',textContent:'Custom'}));
+function syncColors(){for(const k of['dark','paper','accent','ink2'])$('#c_'+k).value=S.theme[k]}
+palSel.onchange=()=>{if(PAL[palSel.value]){Object.assign(S.theme,PAL[palSel.value]);delete S.theme.n;syncColors();schedule()}};
+for(const k of['dark','paper','accent','ink2'])$('#c_'+k).oninput=e=>{S.theme[k]=e.target.value;palSel.value='custom';schedule()};
+delete S.theme.n;syncColors();
+
+/* canvas interaction: drags write to the layout being edited (parent or one size) */
+let drag=null;
+const toC=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}};
+const hitAt=p=>[...S.hits].reverse().find(r=>p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h);
+cv.addEventListener('pointerdown',e=>{const p=toC(e),h=hitAt(p);if(h){S.sel=h.id;drag={id:h.id,sx:p.x,sy:p.y,o:{...(rget(S.tpl,S.scope,'off',h.id)||{dx:0,dy:0})}};cv.setPointerCapture(e.pointerId)}else S.sel=null;hl();const f=$(`#fields .f[data-key="${S.sel}"]`);if(f)f.scrollIntoView({block:'nearest'});schedule(false)});
+cv.addEventListener('pointermove',e=>{const p=toC(e);if(drag){const F=FM[S.fmt];bkt().off[drag.id]={dx:drag.o.dx+(p.x-drag.sx)/F.w,dy:drag.o.dy+(p.y-drag.sy)/F.h};schedule(false)}else{const h=hitAt(p);cv.style.cursor=h?'move':'default';cv.title=h&&h.slot&&FILES[h.slot]?(S.assets[h.slot]?'Double-click to replace this image':'Double-click to upload an image'):''}});
+cv.addEventListener('dblclick',e=>{const h=hitAt(toC(e));if(h&&h.slot&&FILES[h.slot]){e.preventDefault();drag=null;FILES[h.slot].click()}});
+const up=()=>{if(drag){drag=null;schedule(true)}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+$('#reset').onclick=()=>{if(S.scope==='parent'&&!confirm('Clear the Parent layout’s moves, text sizes and zoom for this template? Sizes you customized keep their own changes.'))return;S.layout[S.tpl][S.scope]=newBucket();S.sel=null;buildRail();syncBrand();updateScope();schedule()};
+
+/* ---------- export (every size resolves Parent + its own customizations) ---------- */
+const enc=new TextEncoder();
+function crc32(a){let c=0xffffffff;for(const b of a){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return(c^0xffffffff)>>>0}
+function zip(files){const parts=[],cen=[];let off=0;const u16=(v,o,n)=>v.setUint16(o,n,true),u32=(v,o,n)=>v.setUint32(o,n,true);
+ for(const f of files){const nm=enc.encode(f.name),d=f.data,crc=crc32(d),lh=new Uint8Array(30+nm.length),v=new DataView(lh.buffer);u32(v,0,0x04034b50);u16(v,4,20);u16(v,6,0x800);u32(v,14,crc);u32(v,18,d.length);u32(v,22,d.length);u16(v,26,nm.length);lh.set(nm,30);parts.push(lh,d);
+  const ch=new Uint8Array(46+nm.length),cv2=new DataView(ch.buffer);u32(cv2,0,0x02014b50);u16(cv2,4,20);u16(cv2,6,20);u16(cv2,8,0x800);u32(cv2,16,crc);u32(cv2,20,d.length);u32(cv2,24,d.length);u16(cv2,28,nm.length);u32(cv2,42,off);ch.set(nm,46);cen.push(ch);off+=lh.length+d.length}
+ const end=new Uint8Array(22),ev=new DataView(end.buffer);u32(ev,0,0x06054b50);u16(ev,8,files.length);u16(ev,10,files.length);u32(ev,12,cen.reduce((a,b)=>a+b.length,0));u32(ev,16,off);return new Blob([...parts,...cen,end],{type:'application/zip'})}
+function save(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+const fname=(fmt,ext,pal)=>`linkedin-${S.tpl}${pal?'-'+pal:''}-${fmt}-${FM[fmt].w}x${FM[fmt].h}.${ext}`;
+async function png(fmt,theme){const F=FM[fmt],c=document.createElement('canvas');c.width=F.w;c.height=F.h;paintT(theme,S.tpl,fmt,new CG(c.getContext('2d'),{exporting:true}));const b=await new Promise(r=>c.toBlob(r,'image/png'));if(!b)throw Error('PNG failed');return new Uint8Array(await b.arrayBuffer())}
+function svg(fmt,theme){const F=FM[fmt],g=new SG(F.w,F.h);paintT(theme,S.tpl,fmt,g);return g.out()}
+async function run(btn,fn){const t=btn.textContent;btn.disabled=true;btn.textContent='Working…';try{await fn()}catch(e){alert('Export failed: '+e.message)}finally{btn.disabled=false;btn.textContent=t}}
+$('#xpng').onclick=e=>run(e.target,async()=>save(new Blob([await png(S.fmt)],{type:'image/png'}),fname(S.fmt,'png')));
+$('#xsvg').onclick=e=>run(e.target,async()=>save(new Blob([svg(S.fmt)],{type:'image/svg+xml'}),fname(S.fmt,'svg')));
+$('#xpngz').onclick=e=>run(e.target,async()=>{const fs=[];for(const k in FM)fs.push({name:fname(k,'png'),data:await png(k)});save(zip(fs),`rysight-linkedin-${S.tpl}-png.zip`)});
+$('#xsvgz').onclick=e=>run(e.target,async()=>{const fs=[];for(const k in FM)fs.push({name:fname(k,'svg'),data:enc.encode(svg(k))});save(zip(fs),`rysight-linkedin-${S.tpl}-svg.zip`)});
+
+/* ---------- all palettes gallery ---------- */
+const pmFmt=$('#pmFmt');for(const k in FM)pmFmt.append(Object.assign(document.createElement('option'),{value:k,textContent:`${FM[k].n} · ${FM[k].w}×${FM[k].h}`}));
+const cleanTheme=t=>({dark:t.dark,paper:t.paper,accent:t.accent,ink2:t.ink2});
+function paletteList(){const list=Object.keys(PAL).map(k=>({key:k,name:PAL[k].n,theme:cleanTheme(PAL[k])}));if(palSel.value==='custom')list.push({key:'custom',name:'Your custom colors',theme:cleanTheme(S.theme)});return list}
+function renderPalettes(){
+ const grid=$('#pmGrid');grid.innerHTML='';const F=FM[pmFmt.value],cs=Math.min(250/F.w,330/F.h),sc=cs*2;$('#pmName').textContent=TPL[S.tpl].n;
+ for(const p of paletteList()){
+  const d=document.createElement('div');d.className='pt'+(p.key===palSel.value?' on':'');
+  const c=document.createElement('canvas');c.width=Math.round(F.w*sc);c.height=Math.round(F.h*sc);c.style.width=F.w*cs+'px';c.style.height=F.h*cs+'px';
+  const ctx=c.getContext('2d');ctx.setTransform(sc,0,0,sc,0,0);paintT(p.theme,S.tpl,pmFmt.value,new CG(ctx,{exporting:false}));
+  const nm=document.createElement('div');nm.className='nm';nm.innerHTML=`<span>${esc(p.name)}</span>${p.key===palSel.value?'<em>Current</em>':''}`;
+  const sw=document.createElement('div');sw.className='sw';for(const k of['dark','paper','accent','ink2']){const i=document.createElement('i');i.style.background=p.theme[k];i.title=k+' '+p.theme[k];sw.append(i)}
+  const pa=document.createElement('div');pa.className='pa';
+  const bp=document.createElement('button');bp.textContent='PNG';bp.onclick=()=>run(bp,async()=>save(new Blob([await png(pmFmt.value,p.theme)],{type:'image/png'}),fname(pmFmt.value,'png',p.key)));
+  const bs=document.createElement('button');bs.textContent='SVG';bs.onclick=()=>save(new Blob([svg(pmFmt.value,p.theme)],{type:'image/svg+xml'}),fname(pmFmt.value,'svg',p.key));
+  const bu=document.createElement('button');bu.textContent=p.key===palSel.value?'In use':'Use';bu.disabled=p.key===palSel.value;bu.onclick=()=>{palSel.value=p.key;palSel.onchange();renderPalettes()};
+  pa.append(bp,bs,bu);d.append(c,nm,sw,pa);grid.append(d)}
+}
+function openPalettes(){pmFmt.value=S.fmt;renderPalettes();$('#pm').hidden=false;$('#pmClose').focus()}
+function closePalettes(){$('#pm').hidden=true}
+$('#pal').onclick=openPalettes;$('#pmClose').onclick=closePalettes;pmFmt.onchange=renderPalettes;
+$('#pm').addEventListener('click',e=>{if(e.target.id==='pm')closePalettes()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#pm').hidden)closePalettes()});
+async function palZip(ext){const fmts=$('#pmAll').checked?Object.keys(FM):[pmFmt.value],fs=[];
+ for(const p of paletteList())for(const f of fmts)fs.push({name:fname(f,ext,p.key),data:ext==='png'?await png(f,p.theme):enc.encode(svg(f,p.theme))});
+ save(zip(fs),`rysight-linkedin-${S.tpl}-all-palettes-${ext}.zip`)}
+$('#pmPng').onclick=e=>run(e.target,()=>palZip('png'));$('#pmSvg').onclick=e=>run(e.target,()=>palZip('svg'));
+
+/* ---------- JSON backup / restore (v2 = parent + per-size layouts; v1 backups are migrated) ---------- */
+function snapshot(withImgs){const assets={};if(withImgs)for(const[k,a]of Object.entries(S.assets))assets[k]={url:a.url};
+ return{app:'rysight-studio-linkedin',version:2,savedAt:new Date().toISOString(),includesImages:withImgs,state:{tpl:S.tpl,fmt:S.fmt,scope:S.scope,hideOthers:S.hideOthers,palette:palSel.value,theme:cleanTheme(S.theme),brand:S.brand,showBrand:S.showBrand,fontHead:S.fontHead,content:S.content,layout:S.layout,assets}}}
+$('#jsonSave').onclick=()=>{const withImgs=$('#jsonImgs').checked;save(new Blob([JSON.stringify(snapshot(withImgs),null,2)],{type:'application/json'}),`rysight-linkedin-backup-${new Date().toISOString().slice(0,10)}${withImgs?'':'-no-images'}.json`)};
+$('#jsonLoad').onclick=()=>$('#jsonFile').click();
+const loadImg=url=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=url});
+const isHex=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v),isNum=(v,a,b)=>typeof v==='number'&&isFinite(v)&&v>=a&&v<=b,okKey=k=>/^[A-Za-z0-9]+$/.test(k),isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+function parseBucket(src){const b=newBucket();if(!isObj(src))return b;
+ if(isObj(src.off))for(const[k,v]of Object.entries(src.off))if(okKey(k)&&isObj(v)&&isNum(v.dx,-2,2)&&isNum(v.dy,-2,2))b.off[k]={dx:v.dx,dy:v.dy};
+ if(isObj(src.scale))for(const[k,v]of Object.entries(src.scale))if(okKey(k)&&isNum(v,.3,3))b.scale[k]=v;
+ if(isObj(src.asset))for(const[k,v]of Object.entries(src.asset))if(okKey(k)&&isObj(v))b.asset[k]={zoom:isNum(v.zoom,.1,6)?v.zoom:1,px:isNum(v.px,0,1)?v.px:null,py:isNum(v.py,0,1)?v.py:null};
+ return b}
+function parseLayout(src){const out={};for(const t in TPL){out[t]=newLayout();const s=isObj(src)?src[t]:null;if(isObj(s))for(const sc of SCOPES)out[t][sc]=parseBucket(s[sc])}return out}
+function migrateV1(st){const out={};for(const t in TPL)out[t]=newLayout();
+ if(isObj(st.scale))for(const[k,v]of Object.entries(st.scale)){const[t,id]=k.split('|');if(out[t]&&id&&okKey(id)&&isNum(v,.3,3))out[t].parent.scale[id]=v}
+ if(isObj(st.off))for(const[k,v]of Object.entries(st.off)){const[t,f,id]=k.split('|');if(out[t]&&FM[f]&&id&&okKey(id)&&isObj(v)&&isNum(v.dx,-2,2)&&isNum(v.dy,-2,2))out[t][f].off[id]={dx:v.dx,dy:v.dy}}
+ if(isNum(st.tabScale,.3,3)&&st.tabScale!==1)for(const t in TPL)out[t].parent.scale.tab=st.tabScale;
+ if(isObj(st.assets))for(const[slot,a]of Object.entries(st.assets)){if(!SLOT[slot]||!isObj(a))continue;const adj={zoom:isNum(a.zoom,.1,6)?a.zoom:1,px:isNum(a.px,0,1)?a.px:null,py:isNum(a.py,0,1)?a.py:null};if(adj.zoom===1&&adj.px===null&&adj.py===null)continue;for(const t in TPL)if(slot==='brand'||TPL[t].assets[slot])out[t].parent.asset[slot]={...adj}}
+ return out}
+async function restore(file){
+ let data;try{data=JSON.parse(await file.text())}catch(e){alert('That file isn’t valid JSON.');return}
+ if(!isObj(data)||data.app!=='rysight-studio-linkedin'||!isObj(data.state)){alert('That doesn’t look like a RySight Studio LinkedIn backup.');return}
+ if(!confirm('Replace your current design with this backup?'))return;
+ const st=data.state;let skipped=0,newAssets=null;
+ if(data.includesImages!==false&&isObj(st.assets)){newAssets={};
+  for(const[slot,a]of Object.entries(st.assets)){if(!SLOT[slot]||!isObj(a)||typeof a.url!=='string'||!a.url.startsWith('data:image/')){skipped++;continue}
+   try{newAssets[slot]={img:await loadImg(a.url),url:a.url}}catch(e){skipped++}}}
+ S.layout=Number(data.version)>=2?parseLayout(st.layout):migrateV1(st);
+ if(TPL[st.tpl])S.tpl=st.tpl;if(FM[st.fmt])S.fmt=st.fmt;S.scope=SCOPES.includes(st.scope)?st.scope:S.fmt;if(S.scope!=='parent')S.fmt=S.scope;S.hideOthers=!!st.hideOthers;
+ if(isObj(st.theme))for(const k of['dark','paper','accent','ink2'])if(isHex(st.theme[k]))S.theme[k]=st.theme[k];
+ S.palette=(typeof st.palette==='string'&&PAL[st.palette])?st.palette:'custom';palSel.value=S.palette;
+ if(typeof st.brand==='string')S.brand=st.brand.slice(0,80);S.showBrand=st.showBrand!==false;if(FONTS[st.fontHead])S.fontHead=st.fontHead;
+ if(isObj(st.content))for(const t in TPL){const src=st.content[t];if(!isObj(src))continue;for(const[key,,type,,opts]of TPL[t].f){const v=src[key];if(typeof v!=='string')continue;if(type==='select'&&!opts.includes(v))continue;S.content[t][key]=v.slice(0,2000)}}
+ if(newAssets)S.assets=newAssets;S.sel=null;
+ $('#brand').value=S.brand;$('#showBrand').checked=S.showBrand;$('#fontHead').value=S.fontHead;syncColors();
+ buildRail();syncBrand();markTpl();updateScope();renderMain();afterChange();
+ if(skipped)alert(`Restored. ${skipped} image${skipped>1?'s':''} in the backup couldn’t be loaded.`)}
+$('#jsonFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)restore(f)};
+
+buildRail();syncBrand();markTpl();updateScope();renderMain();afterChange();
+window.RY={S,palSel,FM,TPL,paint,renderMain,renderThumbs,svg,setScope,rget,shot};
+})();
+</script></body></html>
